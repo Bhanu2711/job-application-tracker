@@ -54,12 +54,12 @@ def server(code, home):
             finally:
                 conn.close()
 
-        def post(action, **payload):
+        def post(route, **payload):
             nonlocal token
             html = request('/')
             assert all(x in html for x in (b'id=findJob', b'Offline demo', b'Received', b'Cleanup'))
             token = re.search(rb"'X-Intake':'([a-f0-9]+)'", html)[1].decode()
-            return request(action, payload)
+            return request(route, payload)
 
         token = ''
         post('records')
@@ -98,6 +98,16 @@ def test(home):
         raw = handoff.read_bytes()
         jd = json.loads(raw)['jd']
         assert first['jd']==jd
+        damaged = original.replace(b'FICTIONAL', b'INCORRECT')
+        assert damaged != original and len(damaged) == len(original)
+        pdf.write_bytes(damaged)
+        assert post('approve', version=first['version'])['state']=='Failed'
+        assert not post('records')['items']
+        pdf.write_bytes(original)
+    with server(code, home) as post:
+        refreshed = pending(post)
+        assert refreshed['received']==first['received']
+        first = refreshed
         collision = inbox/'Approved'/pdf.name
         collision.write_bytes(b'occupied')
         assert post('approve', version=first['version'])['state']=='Failed'
@@ -105,22 +115,35 @@ def test(home):
         collision.rename(home/'collision')
         saved = post('approve', version=first['version'])
         assert saved['state']=='Saved' and saved['received']==first['received'], saved
-        archive = state/'JOB-1-Approved'
+        archive = state/'Records'/'JOB-1-Approved'
         assert (archive/pdf.name).read_bytes()==original
         assert (archive/'JOB-1-JD.txt').read_bytes()==jd.encode()
         assert (inbox/'Approved'/pdf.name).read_bytes()==original
         assert (inbox/'Approved'/handoff.name).read_bytes()==raw
         assert not pdf.exists() and not handoff.exists()
         assert base64.b64decode(post('pdf',rev=0,id=0)['pdf'])==original
+        fields = dict(company=first['company'],role=first['role'],posting='',portal='https://example.com/careers')
+        assert post('save',rev=0,action='detach',**fields)['active'] is None
+        assert post('save',rev=1,action='undo')['active']==0
+        assert post('state')['portal']==fields['portal']
+        assert (archive/pdf.name).read_bytes()==original
+        print('PASS changed bytes blocked, stable receipt, detach, undo and optional portal')
         print('PASS first job, collision, exact PDF/JD, download and Approved')
         assert post('next')['state']=='Changed'
         second = pending(post)
         assert second['job']=='JOB-2' and not second['posting'] and not second['portal']
         assert post('cancel',version=second['version'])['state']=='Cancelled'
-        assert len(list((inbox/'Cleanup').iterdir()))==2 and not (state/'JOB-2-Approved').exists()
-        assert len(post('cleanup')['items'])==1
+        assert len(list((inbox/'Cleanup').iterdir()))==2 and not (state/'Records'/'JOB-2-Approved').exists()
+        draft, = post('cleanup')['items']
+        assert post('draftjd',n=draft['n'],stamp=draft['stamp'])['jd']==second['jd']
+        assert post('requeue',n=draft['n'],stamp=draft['stamp'])['state']=='Changed'
+        restored=pending(post)
+        assert restored['job']==second['job'] and restored['received']==second['received']
+        assert post('cancel',version=restored['version'])['state']=='Cancelled'
     with server(code,home) as post:
         assert post('state')['state']=='Saved'
+        (inbox/pdf.name).write_bytes(original)
+        (inbox/handoff.name).write_bytes(raw)
         assert post('next')['state']=='Idle'
         item, = post('records')['items']
         key = dict(n=item['n'],stamp=item['stamp'])
@@ -130,6 +153,12 @@ def test(home):
         assert not post('records')['items'][0]['trash']
         assert (archive/pdf.name).read_bytes()==original
         print('PASS blank URLs, Cancel, Cleanup, restart, Trash, restore and single instance')
+        post('trash',**key)
+        assert post('purge',**key,confirm='JOB-1')['state']=='Purged'
+        assert not archive.exists() and not post('records')['items']
+        assert (inbox/'Approved'/pdf.name).read_bytes()==original
+        assert post('state')['state']=='Watching'
+        print('PASS requeue, duplicate suppression and fictional purge with retained source')
     assert set(p.name for p in code.iterdir())==set(RUNTIME)
     assert not (state.parent/'Private').exists()
 

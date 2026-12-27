@@ -64,7 +64,7 @@ def run():
             settings = json.loads(app.readlocal(config, 8192), object_pairs_hook=app.unique)
             inbox = Path(settings['inbox'])
         else:
-            require(not app.exists(state / 'numbers.sqlite3'))
+            require(not app.exists(state / 'Records'))
             if demo:
                 inbox = state / 'Fictional Inbox'
                 inbox.mkdir()
@@ -97,7 +97,9 @@ def run():
                 os.fsync(file.fileno())
         if not demo:
             print('Private destination for your Claude prompt only:', stable[''])
-        core.base = state
+        core.base = state / 'Records'
+        core.base.mkdir(exist_ok=True)
+        app.directory(core.base)
         router.ROOT = inbox
         router.IDS.update(ids)
         router.configure()

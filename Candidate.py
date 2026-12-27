@@ -44,10 +44,11 @@ def locate(folder):
     m.check(ident==m.directory(folder))
     refs=sorted(n[:-12] for n in names if n.endswith('-Handoff.txt') and re.fullmatch(pattern,n[:-12]) and pdfname(n[:-12]) in names)
     for ref in refs:unique_pair(folder,ref)
-    for ref in refs:
-        if not db.execute('SELECT 1 FROM jobs WHERE ref=?',(ref,)).fetchone():return ref
+    # Resume a pending decision before assigning a number to a later pair.
     for n,ref in db.execute('SELECT n,ref FROM jobs WHERE cancelled=0 ORDER BY n DESC'):
         if ref in refs and not m.exists(m.BASE/f'JOB-{n}-Approved'):return ref
+    for ref in refs:
+        if not db.execute('SELECT 1 FROM jobs WHERE ref=?',(ref,)).fetchone():return ref
     return None
 def verify(meta,data):
     raise RuntimeError("Validator not initialized")
