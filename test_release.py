@@ -87,6 +87,13 @@ def test(home):
     code.mkdir()
     for name in RUNTIME:
         shutil.copyfile(SOURCE/name, code/name)
+    env = dict(os.environ, LOCALAPPDATA=str(home), TRACKER_TEST='1')
+    cmd = ['cmd.exe','/d','/c','call','Start Tracker.cmd','--no-browser']
+    denied = subprocess.run(cmd,cwd=code,env=env,input=b'not-a-valid-inbox\n',
+                            capture_output=True,timeout=10)
+    assert denied.returncode and b'Stopped safely' in denied.stdout
+    assert not (home/'JobTrackerRunnable'/'Private'/'folders.json').exists()
+    print('PASS unconfigured private launcher rejects invalid input')
     state = home/'JobTrackerRunnable'/'Demo'
     inbox = state/'Fictional Inbox'
     with server(code, home) as post:
@@ -160,7 +167,27 @@ def test(home):
         assert post('state')['state']=='Watching'
         print('PASS requeue, duplicate suppression and fictional purge with retained source')
     assert set(p.name for p in code.iterdir())==set(RUNTIME)
-    assert not (state.parent/'Private').exists()
+    assert not (state.parent/'Private'/'Records').exists()
+    (inbox/'Cleanup').rename(home/'previous-cleanup')
+    (inbox/'Cleanup').mkdir()
+    denied = subprocess.run(cmd+['--demo'],cwd=code,env=env,input=b'',
+                            capture_output=True,timeout=10)
+    assert denied.returncode and b'Stopped safely' in denied.stdout
+    print('PASS replaced folder identity rejected')
+    if shutil.which('node'):
+        ui = (code/'Integrated.py').read_text(encoding='utf8')
+        functions = ui[ui.index('function indiaTime'):ui.index('function renderCards')]
+        checks = """
+const rows=[{n:11,company:'Cloudberry',role:'Atlas Editor',received: Date.UTC(2025,0,1,20)}];
+for(const q of ['JOB-11','berry','EDITOR','02/01/2025','2 Jan 2025','2025-01-02','1:30 AM','']){
+ if(filtered(rows,q).length!==1) throw Error(q)
+}
+if(filtered(rows,'2025-01-01').length || filtered(rows,'missing').length) throw Error('false match')
+"""
+        subprocess.run(['node','-'],input=(functions+checks).encode(),check=True,timeout=10)
+        print('PASS browser filter functions, including IST day rollover')
+    else:
+        print('SKIP optional Node search tests')
 
 
 if __name__ == '__main__':
