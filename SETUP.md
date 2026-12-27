@@ -4,9 +4,11 @@
 2. **Extract it.** Right-click the ZIP, choose **Extract All**, then open the extracted folder on your PC. Keep it outside Google Drive.
 3. **Check Python.** Open Command Prompt and type `python --version`. If needed, install [Python 3.13 for Windows](https://www.python.org/downloads/windows/). You also need a web browser.
 4. **Set up your inbox.** Sign in to Google Drive for desktop with your own account. Use **Stream files**. In My Drive, create a new private folder called **My Tracker**. Inside it, create two empty folders named **Approved** and **Cleanup**. Wait for sync.
-5. **Prepare Claude.** Open your existing Claude chat. Check that its Google Drive connector uses the same account. Open [CLAUDE_SETUP.md](CLAUDE_SETUP.md) and copy just the one-time prompt into the chat. Leave it unsent for now.
+5. **Choose ONE Claude prompt.** Check that Claude's Google Drive connector uses your own account from step 4. Copy only the text in the box for your choice. Leave it unsent until step 7.
+   - **Already tailoring résumés in Claude?** Use [Prompt A](CLAUDE_SETUP.md#prompt-a) in that same chat. It keeps your existing design and instructions.
+   - **Starting from scratch?** Use [Prompt B](CLAUDE_SETUP.md#prompt-b) in a new chat. After the fictional tests, upload your own base résumé once in that chat before your first real job. Keep it out of the Tracker folder.
 6. **Start Tracker.** In File Explorer, open **My Tracker** and copy its address. Double-click **Start Tracker.cmd** in the extracted folder. Paste the address, press Enter, check the folder and type `CONNECT`. Press Enter. Keep this window open.
-7. **Finish the prompt.** Copy the folder ID that Tracker displays. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send the prompt once.
+7. **Finish the prompt.** Copy the folder ID that Tracker displays. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send only your chosen prompt once. Wait for Claude to acknowledge it.
 8. **Try a fictional job.** Use the example below. When **Pending** appears, choose **View JD**, then **Approve**. Try a second example and choose **Cancel**. Check the two folders in Drive.
 
 **Just want a preview?** After step 3, double-click **Offline Demo.cmd** instead. It includes two fictional jobs and needs no accounts. Stop it with Ctrl+C in the launch window.
@@ -19,7 +21,7 @@ Keep the folder private. Use only your own accounts. If asked, choose **Allow on
 
 ## Two safe examples
 
-Send each example separately. These are real transfers to your own Drive. Do not include your personal information. If the chat tries to use your real resume, stop and use the offline demo instead.
+Send each example separately. For Prompt B, the fictional applicant in each example serves as the entire base profile for that test. These are real transfers to your own Drive. Do not include your personal information. If the chat tries to use your real resume, stop and use the offline demo instead.
 
 > For this test only, use a fictional applicant called Alex Sample who has practiced editing maps. Do not use any of my personal details. Job description: Cloudberry Paperworks is hiring an Atlas Editor to proofread fictional maps, check place names and document corrections.
 
@@ -31,7 +33,7 @@ Choose **Cancel**. Both files should move into **Cleanup**. You can restore the 
 
 ## Next time
 
-Start Drive for desktop, double-click **Start Tracker.cmd** and keep the launch window and browser tab open. You can use the same Claude chat without repeating the setup prompt. Provider approval may still be needed. Press Ctrl+C in the launch window to stop Tracker.
+Start Drive for desktop, double-click **Start Tracker.cmd** and keep the launch window and browser tab open. In the same chat, send each new posting link or full job description. If Claude cannot read the whole description from the link, paste it. Keep using the same chat without repeating the setup prompt. Provider approval may still be needed. Press Ctrl+C in the launch window to stop Tracker.
 
 ## Advanced checks and backups
 
