@@ -1,0 +1,19 @@
+*
+!/.gitignore
+!/.gitattributes
+!/Candidate.py
+!/Integrated.py
+!/Recurring.py
+!/Routing.py
+!/launch.py
+!/fixtures.py
+!/test_release.py
+!/package.py
+!/Tracker.ico
+!/Start Tracker.cmd
+!/Offline Demo.cmd
+!/AGENTS.md
+!/README.md
+!/CLAUDE_SETUP.md
+!/EVIDENCE.md
+!/SECURITY.md
