@@ -3,12 +3,16 @@
 1. **Download the ZIP.** Choose the runnable ZIP from a trusted release.
 2. **Extract it.** Right-click the ZIP, choose **Extract All**, then open the extracted folder on your PC. Keep it outside Google Drive.
 3. **Check Python.** Open Command Prompt and type `python --version`. If needed, install [Python 3.13 for Windows](https://www.python.org/downloads/windows/). You also need a web browser.
-4. **Set up your inbox.** Sign in to Google Drive for desktop with your own account. Use **Stream files**. In My Drive, create a new private folder called **My Tracker**. Inside it, create two empty folders named **Approved** and **Cleanup**. Wait for sync.
-5. **Choose ONE Claude prompt.** Check that Claude's Google Drive connector uses your own account from step 4. Copy only the text in the box for your choice. Leave it unsent until step 7.
+4. **Set up Google Drive for desktop**
+   - **Install and sign in.** If needed, [download Drive for desktop from Google](https://www.google.com/drive/download/). Sign in with your own Google account and use **Stream files**.
+   - **Check File Explorer.** Open **This PC**. You should see Google Drive with its own drive letter. Open **My Drive**. If it is missing, wait for sync before continuing.
+   - **Create the folders.** In My Drive, create a new private folder named **My Tracker**. Inside it, create **Approved** and **Cleanup** yourself. Leave both empty. Tracker checks for these two folders on first launch.
+   - **Find the same folder in two places.** Open **My Tracker** in File Explorer for its Windows path (step 6). Open it in Google Drive in your browser and check both folders appear there too. The part after `/folders/` and before any `?` is your folder ID (step 7). Keep it private.
+5. **Choose ONE Claude prompt.** In Claude, connect [Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) with the same account as step 4, or check the account if already connected. Copy only the text in the box for your choice. Leave it unsent until step 7.
    - **Already tailoring résumés in Claude?** Use [Prompt A](CLAUDE_SETUP.md#prompt-a) in that same chat. It keeps your existing design and instructions.
    - **Starting from scratch?** Use [Prompt B](CLAUDE_SETUP.md#prompt-b) in a new chat. After the fictional tests, upload your own base résumé once in that chat before your first real job. Keep it out of the Tracker folder.
 6. **Start Tracker.** In File Explorer, open **My Tracker** and copy its address. Double-click **Start Tracker.cmd** in the extracted folder. Paste the address, press Enter, check the folder and type `CONNECT`. Press Enter. Keep this window open.
-7. **Finish the prompt.** Copy the folder ID that Tracker displays. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send only your chosen prompt once. Wait for Claude to acknowledge it.
+7. **Finish the prompt.** Copy the ID after **Private destination for your Claude prompt only** in the launch window. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send only your chosen prompt once. Wait for Claude to acknowledge it.
 8. **Try a fictional job.** Use the example below. When **Pending** appears, choose **View JD**, then **Approve**. Try a second example and choose **Cancel**. Check the two folders in Drive.
 
 **Just want a preview?** After step 3, double-click **Offline Demo.cmd** instead. It includes two fictional jobs and needs no accounts. Stop it with Ctrl+C in the launch window.
