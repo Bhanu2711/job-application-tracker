@@ -1,32 +1,42 @@
-# Windows setup
+# Set up Job Application Tracker on Windows
 
-## 1. Extract and check
+1. **Download the ZIP.** Choose the runnable ZIP from a trusted release.
+2. **Extract it.** Right-click the ZIP, choose **Extract All**, then open the extracted folder on your PC. Keep it outside Google Drive.
+3. **Check Python.** Open Command Prompt and type `python --version`. If needed, install [Python 3.13 for Windows](https://www.python.org/downloads/windows/). You also need a web browser.
+4. **Set up your inbox.** Sign in to Google Drive for desktop with your own account. Use **Stream files**. In My Drive, create a new private folder called **My Tracker**. Inside it, create two empty folders named **Approved** and **Cleanup**. Wait for sync.
+5. **Prepare Claude.** Open your existing Claude chat. Check that its Google Drive connector uses the same account. Open [CLAUDE_SETUP.md](CLAUDE_SETUP.md) and copy just the one-time prompt into the chat. Leave it unsent for now.
+6. **Start Tracker.** In File Explorer, open **My Tracker** and copy its address. Double-click **Start Tracker.cmd** in the extracted folder. Paste the address, press Enter, check the folder and type `CONNECT`. Press Enter. Keep this window open.
+7. **Finish the prompt.** Copy the folder ID that Tracker displays. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send the prompt once.
+8. **Try a fictional job.** Use the example below. When **Pending** appears, choose **View JD**, then **Approve**. Try a second example and choose **Cancel**. Check the two folders in Drive.
 
-Use the reviewed runnable ZIP and compare its SHA-256 with the checksum supplied separately by the publisher. In PowerShell run `Get-FileHash -Algorithm SHA256 'path-to-zip'` with your local file path. Right-click the ZIP, choose **Extract All**, and open the folder containing **Start Tracker.cmd**. Keep source on the system disk, outside the Drive inbox. No installation of the Tracker itself, administrator privileges, API keys, npm or pip dependencies are required.
+**Just want a preview?** After step 3, double-click **Offline Demo.cmd** instead. It includes two fictional jobs and needs no accounts. Stop it with Ctrl+C in the launch window.
 
-The tested combination is Windows 11, Python 3.13 and a modern browser. Check `python --version` in a new terminal. If necessary obtain Python from [Python for Windows](https://www.python.org/downloads/windows/) and enable the python command. Do not disable security warnings to run untrusted files.
+## What each connection does
 
-## 2. Verify locally first
+**Claude's connector** sends the PDF and job details to your Drive. **Drive for desktop** makes those files available on your PC. Tracker watches that local folder. Signing in to Drive for desktop does not connect Claude.
 
-Run **Offline Demo.cmd**. Look for the Offline demo label. Approve Atlas Editor and compare **Download PDF** and **View JD** with the fictional record. Cancel Map Designer. Restore that pair from Cleanup if you want to try again. The demo keeps its own local inbox and records. Stop via Ctrl+C before switching modes. Running **Offline Demo.cmd** again resumes the same demo. For a fresh disposable test run `python -B test_release.py`.
+Keep the folder private. Use only your own accounts. If asked, choose **Allow once** only for the intended files and folder. Stop if the destination differs, access is too broad, or a trial, payment or card is required. If your chat cannot transfer files, use the offline demo.
 
-## 3. Prepare your own inbox
+## Two safe examples
 
-Only do this if you want provider integration. Use a private computer, an existing account and available free storage. Stop if any provider requires billing, a trial, a card or more access than you intend. There is no paid fallback.
+Send each example separately. These are real transfers to your own Drive. Do not include your personal information. If the chat tries to use your real resume, stop and use the offline demo instead.
 
-1. Use [Google Drive for desktop](https://support.google.com/drive/answer/10838124) on Windows in **Stream files** mode. Mount it as its own drive letter. Confirm the correct account in Drive. A mirrored folder or ordinary local folder lacks the required Drive identity checks.
-2. In your own My Drive create a NEW private folder with a unique name. Do not share it. Create exactly two empty direct child folders named **Approved** and **Cleanup**. Do not use a Drive root, shortcut, shared folder or another Tracker installation's inbox.
-3. Wait for Drive to finish syncing. In File Explorer open the parent, click the address bar and copy its complete local path. It must be on a different drive letter from the source and local data. Keep the path stable.
-4. Run **Start Tracker.cmd**. Paste that path at the prompt. Check the displayed destination before typing **CONNECT**. The app reads folder IDs from Drive's local filesystem metadata. It refuses missing, duplicate or changed identities and unsupported mounts. The IDs are stored privately outside the repository.
-5. Check the displayed parent ID against the last part of your own Drive folder URL. If different, stop. Never post that ID or a screenshot of the console. No public link or sharing change is needed.
-6. Follow [Claude setup](CLAUDE_SETUP.md). Start with a fictional job. Check that one Pending card appears and that both files move to the expected subfolder after your decision. Confirm Drive finished syncing online before relying on it.
+> For this test only, use a fictional applicant called Alex Sample who has practiced editing maps. Do not use any of my personal details. Job description: Cloudberry Paperworks is hiring an Atlas Editor to proofread fictional maps, check place names and document corrections.
 
-## 4. Everyday use
+Choose **Approve**. Look for **Saved** and **Download PDF**. The PDF and matching handoff should move into **Approved**. Saving does not apply for a job.
 
-Keep Drive running, the launch window open and the page loaded. Use the console's current loopback address if the browser does not open. A second launch refuses to start a second watcher. After a restart use the newly printed address. Clear search to see all cards. Review one Pending pair at a time. If a destination is occupied, stop and investigate. Never overwrite to force a move.
+> For this test only, use a fictional applicant called Casey Sample who has practiced drawing maps. Do not use any of my personal details. Job description: Pebble Kite Works is hiring a Map Designer to draw fictional routes and review layouts for readability.
 
-## Private storage and backups
+Choose **Cancel**. Both files should move into **Cleanup**. You can restore the draft from Tracker's Cleanup view. Check that Drive has finished syncing.
 
-Open `%LOCALAPPDATA%\JobTrackerRunnable` on your own machine. **Demo** and **Private** have separate settings, locks and Records directories. Records contains the SQLite index, numbered approved folders and local edit history. A folder named Fictional Inbox exists only in Demo. The live pair files remain in your own Drive. No account or Drive connection is created by Tracker.
+## Next time
 
-Stop Tracker before backing up the entire Private directory to a protected offline location. Preserve the Drive folder identities and both routed folders. Restore the whole consistent backup rather than combining databases and PDFs from different runs. Never commit, email or publish a backup. Moving to a new account or changing inbox identity is not an automated migration. Do not delete settings to bypass verification.
+Start Drive for desktop, double-click **Start Tracker.cmd** and keep the launch window and browser tab open. You can use the same Claude chat without repeating the setup prompt. Provider approval may still be needed. Press Ctrl+C in the launch window to stop Tracker.
+
+## Advanced checks and backups
+
+- **Folder address vs. ID.** Tracker needs the Windows path of the parent folder, copied from File Explorer. Claude needs only the parent ID, the text after `/folders/` and before any question mark in the Drive web address. Never publish the ID, console screenshot or local settings.
+- **First launch.** The streamed Drive needs its own drive letter, separate from Windows and the extracted app. The parent must contain only the two empty subfolders. Avoid shortcuts, shared folders and inboxes already in use. Keep the same path and folders after setup.
+- **Tested setup.** Windows 11 and Python 3.13. No extra Python packages or API keys are required. If a checksum is supplied, compare it before running the ZIP using `Get-FileHash -Algorithm SHA256 'path-to-zip'` in PowerShell with your actual ZIP path.
+- **Private records.** Stop Tracker before backing up the entire `%LOCALAPPDATA%\JobTrackerRunnable\Private` folder to protected storage. Keep both Drive subfolders intact. Demo data is separate. Do not mix backups or delete settings to bypass checks.
+- **Need help?** See [Troubleshooting](TROUBLESHOOTING.md) and [Security and privacy](SECURITY.md).
