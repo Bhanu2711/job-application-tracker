@@ -110,6 +110,13 @@ def run():
                 self.timeout = 10
                 if '--no-browser' not in args:
                     webbrowser.open('http://' + app.host + '/')
+                else:
+                    # The offline runner owns this stdin pipe. EOF stops just this server.
+                    import threading
+                    def until_eof():
+                        sys.stdin.read()
+                        self.shutdown()
+                    threading.Thread(target=until_eof, daemon=True).start()
                 super().serve_forever()
 
         core.HTTPServer = Server
