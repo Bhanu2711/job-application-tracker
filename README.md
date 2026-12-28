@@ -52,4 +52,4 @@ Live intake needs a compatible Windows Drive for desktop streaming mount and an 
 
 [Setup](SETUP.md) · [Claude handoff](CLAUDE_SETUP.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Test and development evidence](EVIDENCE.md) · [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
 
-**License pending.** No open-source license has been granted. Review the licensing options in [Contributing](CONTRIBUTING.md) before distribution.
+**Source-available.** You may download and run the unmodified release for personal, noncommercial use or challenge evaluation. See the [copyright and use notice](LICENSE) for restrictions and GitHub rights.

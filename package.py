@@ -11,7 +11,7 @@ FILES = set("""
 .gitattributes .gitignore AGENTS.md CHANGELOG.md CLAUDE_SETUP.md CONTRIBUTING.md
 Candidate.py Integrated.py README.md Recurring.py Routing.py SECURITY.md SETUP.md
 TROUBLESHOOTING.md Tracker.ico fixtures.py launch.py pending.png saved.png
-test_release.py EVIDENCE.md package.py
+test_release.py EVIDENCE.md package.py LICENSE
 """.split()) | {'Start Tracker.cmd', 'Offline Demo.cmd'}
 BINARY = {'pending.png','saved.png','Tracker.ico'}
 DENY = re.compile(
