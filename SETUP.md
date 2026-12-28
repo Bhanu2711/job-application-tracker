@@ -8,11 +8,19 @@
    - **Check File Explorer.** Open **This PC**. You should see Google Drive with its own drive letter. Open **My Drive**. If it is missing, wait for sync before continuing.
    - **Create the folders.** In My Drive, create a new private folder named **My Tracker**. Inside it, create **Approved** and **Cleanup** yourself. Leave both empty. Tracker checks for these two folders on first launch.
    - **Find the same folder in two places.** Open **My Tracker** in File Explorer for its Windows path (step 6). Open it in Google Drive in your browser and check both folders appear there too. The part after `/folders/` and before any `?` is your folder ID (step 7). Keep it private.
-5. **Choose ONE Claude prompt.** In Claude, connect [Google Drive](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) with the same account as step 4, or check the account if already connected. Copy only the text in the box for your choice. Leave it unsent until step 7.
-   - **Already tailoring résumés in Claude?** Use [Prompt A](CLAUDE_SETUP.md#prompt-a) in that same chat. It keeps your existing design and instructions.
-   - **Starting from scratch?** Use [Prompt B](CLAUDE_SETUP.md#prompt-b) in a new chat. After the fictional tests, upload your own base résumé once in that chat before your first real job. Keep it out of the Tracker folder.
-6. **Start Tracker.** In File Explorer, open **My Tracker** and copy its address. Double-click **Start Tracker.cmd** in the extracted folder. Paste the address, press Enter, check the folder and type `CONNECT`. Press Enter. Keep this window open.
-7. **Finish the prompt.** Copy the ID after **Private destination for your Claude prompt only** in the launch window. Check it against the ID in your My Tracker folder's web address. Replace `PARENT_ID` in Claude with that ID and send only your chosen prompt once. Wait for Claude to acknowledge it.
+5. **Connect Claude to Google Drive and choose one prompt.**
+   - Open [Claude in your browser](https://claude.ai/) or install the [official Claude app](https://claude.ai/download) if you prefer. For **both options below**, sign in to Claude with the same Google account you used for Drive for desktop in step 4.
+   - In Claude, open **Plugins**, search for **Google Drive**, choose the [official Google Drive connector](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) and select **Connect**. Choose that same Google account and review the permissions yourself. If already connected, check the account instead.
+   - **Already have a résumé chat?** Open that chat and paste only the text in the [Prompt A](CLAUDE_SETUP.md#prompt-a) box. Your existing design and instructions stay in place.
+   - **New to résumé tailoring?** Open a new chat and paste only the text in the [Prompt B](CLAUDE_SETUP.md#prompt-b) box. After the fictional tests, upload your own base résumé once in that chat before your first real job. Keep it out of the Tracker folder.
+   - **Do not send yet.** Leave your chosen prompt in the message box until step 7.
+6. **Start Tracker and enter the Windows folder path.**
+   - Double-click **Start Tracker.cmd** in the extracted folder. In File Explorer, open **My Tracker** on your Google Drive. Click the address bar and press **Ctrl+C** to copy the full Windows path.
+   - Paste the path into the Tracker command window and press **Enter**. Check that **Inbox** shows your **My Tracker** folder. If it matches, type `CONNECT` and press **Enter**. Keep this window open.
+7. **Put the folder ID into your unsent prompt.**
+   - The **Parent ID** identifies **My Tracker**, the folder that contains **Approved** and **Cleanup**. In the command window, find `Private destination for your Claude prompt only:` and copy just the ID after it.
+   - Open **My Tracker** in Google Drive in your browser. Check that the ID matches the text after `/folders/` and before any `?` in the address bar. If they differ, stop and check the folder.
+   - Return to the unsent message in Claude. Replace only `PARENT_ID` with the ID you copied. **Send that message once.** No second prompt is needed. Wait for Claude to acknowledge it, then continue to step 8.
 8. **Try a fictional job.** Use the example below. When **Pending** appears, choose **View JD**, then **Approve**. Try a second example and choose **Cancel**. Check the two folders in Drive.
 
 **Just want a preview?** After step 3, double-click **Offline Demo.cmd** instead. It includes two fictional jobs and needs no accounts. Stop it with Ctrl+C in the launch window.
