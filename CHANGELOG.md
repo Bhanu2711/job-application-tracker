@@ -9,4 +9,4 @@
 - Separated demo inbox and archive paths so the same containment checks apply to Trash and restore.
 - Documented manual connector setup, verification, security boundaries and release packaging.
 
-No migration of existing records, public repository, signed executable or hosted service is included. This candidate requires a Python installation. The portable live connector path still needs an independent end-to-end test with a consenting user's new inbox.
+No migration of existing records, public repository, signed executable or hosted service is included. This candidate requires a Python installation. See the [reported second-laptop test](EVIDENCE.md#second-laptop-check) of `a7f0818` on Windows with Python 3.10.5. Both fictional pairs reached their intended Drive folders. The revised guide now explains how to fill in one unsent prompt and send it once. The second-laptop test predates this guide revision.

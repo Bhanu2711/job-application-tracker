@@ -2,8 +2,9 @@
 
 | Symptom | What to check |
 |---|---|
-| Windows cannot find Python | Check `python --version` in a new terminal. Use Python 3.13 with the standard library. Extract the whole ZIP before running. |
+| Windows cannot find Python | Check `python --version` in a new terminal. Python 3.13 is recommended. A second laptop ran release `a7f0818` on Python 3.10.5. Extract the whole ZIP before running. |
 | Already running | Return to the existing console. Copy its current loopback address to your browser. Stop that instance with Ctrl+C before restarting. |
+| Where do I paste the Parent ID? | Give the Windows path to **Start Tracker.cmd**. After `CONNECT`, check the printed ID against the My Tracker web address. In the unsent Claude prompt, replace only `PARENT_ID` and send once. See [steps 5-7](SETUP.md). |
 | Setup stops safely | Check that the inbox is empty except for Approved and Cleanup, the path is absolute and the streamed Drive has its own drive letter. Folder ID metadata must be available. Never substitute fake IDs. |
 | Stale tab or forbidden response | Use the current console URL, reload once, and make decisions in one tab. A restart or change of active record can invalidate the prior page. |
 | Nothing arrives | Keep the page open and search clear. Verify the account, exact parent, file extensions, unique filename and reference, and that Drive sync has finished. Pending jobs are presented one at a time. |

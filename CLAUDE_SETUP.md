@@ -1,7 +1,7 @@
 # Choose one Claude prompt
 
 Use **A** for an existing résumé chat or **B** for your first one. Never send both.
-Copy the whole box you choose. In [setup step 7](SETUP.md), replace `PARENT_ID` with your own verified folder ID before sending.
+Paste the chosen box into the right Claude chat and leave it unsent. Follow [setup steps 6 and 7](SETUP.md) to start Tracker and check the folder ID. Replace only `PARENT_ID` in that message and send it once.
 
 ## Prompt A
 

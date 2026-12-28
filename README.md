@@ -13,7 +13,7 @@ Job Application Tracker connects an existing Claude résumé-tailoring workflow 
 ## Try it offline in three steps
 
 1. Download the runnable ZIP from the reviewed release, or use **Code → Download ZIP** on the repository. Extract all files to a writable local folder. Do not run inside the ZIP.
-2. On Windows 11, check that `python --version` shows Python 3.13 and that a default browser is available. No pip packages or cloud accounts are needed for the demo.
+2. On Windows 11, check your Python version with `python --version` (3.13 recommended) and that a default browser is available. No pip packages or cloud accounts are needed for the demo.
 3. Double-click **Offline Demo.cmd**. Keep the console open. In the browser choose **View JD**, then **Approve** for Atlas Editor. Allow a few seconds for the Map Designer card and choose **Cancel**. Search for Atlas, download the original PDF and open **Cleanup** to find the cancelled draft.
 
 The two fictional records persist between demo sessions. Press Ctrl+C in the console to stop. For private use, read [Setup](SETUP.md) before opening **Start Tracker.cmd**.
@@ -43,6 +43,8 @@ The inbox accepts one PDF and a matching text handoff per job. While the page is
 ## Boundaries
 
 Tracker organizes materials. It has no employer submission, application-status detection or ATS integration. Saving does not prove which file was submitted. The app runs while the console is open and uses browser polling. There is no hosted backend, device sync or automatic login service.
+
+For live setup, [follow steps 5-7](SETUP.md). Paste one Claude prompt, start Tracker, then replace `PARENT_ID` in the unsent message before sending it once. See [second-laptop results](EVIDENCE.md#second-laptop-check) for the Python 3.10.5 test.
 
 Live intake needs a compatible Windows Drive for desktop streaming mount and an existing Claude connector that can transfer original files. Availability, quotas and per-transfer approval depend on those providers. The app uses no paid API. File checks cannot establish authorship or guarantee PDF safety. See [Security and privacy](SECURITY.md).
 

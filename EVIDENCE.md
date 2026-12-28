@@ -44,8 +44,23 @@ Windows build 26300, Python 3.13.17, Git for Windows 2.54.0. Run `python -B test
 
 The two screenshots were captured using an isolated Chromium profile against the fictional loopback demo. The screenshot clock is the testing machine's clock. Automated decisions used HTTP in the test sandbox. Screenshots demonstrate rendered states, not proof of a live provider transfer or a full manual browser test.
 
+## Second laptop check
+
+The project owner reported a live Claude and Google Drive test of release `a7f0818` on a second Windows laptop running Python 3.10.5. Both jobs used fictional data.
+
+| Job | Decision | Reported result |
+|---|---|---|
+| Cloudberry Paperworks / Atlas Editor | Approve | Tracker showed Saved. The PDF and matching handoff appeared in Drive under Approved. |
+| Pebble Kite Works / Map Designer | Cancel | The PDF and matching handoff appeared in Drive under Cleanup. |
+
+The test preceded the revised setup instructions. It does not establish that another user tested the new wording or that every Python 3.10 installation is compatible.
+
+## Setup guide revision
+
+Commit `5aa5416` clarified the same-account check, Windows path and folder ID in steps 5-7. The extracted ZIP passed the offline launcher suite with fictional inputs. Comparison against `a7f0818` confirmed that only those steps changed in that commit. The next documentation update records the field results and clarifies when to send the single prompt.
+
 ## Limits and review checklist
 
-The original private workflow informed this edition. Old disposable prototypes are not part of the evidence. This release has no verified end-to-end test with a new user's Google Drive streaming mount, Claude permissions, provider sync or employer systems. No judging result, account qualification or challenge eligibility is claimed.
+The original private workflow informed this edition. Old disposable prototypes are not part of the evidence. Provider availability and permission prompts can vary by account. No employer systems were tested. No judging result, account qualification or challenge eligibility is claimed.
 
 Before any challenge submission, verify the current organizer rules and eligibility directly, including any full-time experience requirement. The owner's requested checklist calls for a public GitHub repository with genuine history, AGENTS.md, runnable code, setup instructions and Codex evidence. Check whether the organizer also requires a specific license, recorded demonstration, prompt exports or proof of model use. Missing evidence must be marked unavailable. Review all commits and media, choose licensing and author attribution, and obtain approval for the exact repository and release assets before making anything public.
