@@ -10,6 +10,10 @@ Job seekers often apply to multiple companies and roles using different versions
 
 Job Application Tracker connects an existing Claude résumé-tailoring workflow with Google Drive and a local web app. It automatically matches incoming résumés with their job details, lets the user approve or cancel each entry, and preserves approved records in one searchable place. It keeps application materials organized while leaving actual job submissions entirely under the user's control.
 
+## Step-by-step setup video
+
+[Watch the Job Application Tracker setup tutorial on YouTube](https://youtu.be/Aow46VKXNBY) for the complete Windows setup walkthrough.
+
 ## Try it offline in three steps
 
 1. Download the runnable ZIP from the reviewed release, or use **Code → Download ZIP** on the repository. Extract all files to a writable local folder. Do not run inside the ZIP.
